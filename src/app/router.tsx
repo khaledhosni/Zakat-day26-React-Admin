@@ -10,6 +10,9 @@ import {
 } from "../features/auth/controller/AuthController";
 import { DashboardController } from "../features/dashboard/controller/DashboardController";
 import { AdminLayout } from "../layouts/AdminLayout";
+import ProductsPage from "../features/products/view/ProductsPage";
+import AddProductPage from "../features/products/view/AddProductPage";
+import EditProductPage from "../features/products/view/EditProductPage";
 function Todo({ name }: { name: string }) {
   return (
     <Paper variant="outlined" className="p-8">
@@ -56,6 +59,12 @@ export function AppRouter() {
             <Route path="/customers" element={<CustomersPage />} />
             <Route path="/customers/add" element={<AddCustomerPage />} />
             <Route path="/customers/:id/edit" element={<EditCustomerPage />} />
+            <Route path="products" element={<ProductsPage />} />
+
+            <Route path="products/add" element={<AddProductPage />} />
+
+            <Route path="products/:id/edit" element={<EditProductPage />} />
+
             {["Products", "Categories", "Orders", "Inventory", "Reviews"].map(
               (name) => (
                 <Route
